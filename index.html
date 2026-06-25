@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MlanGOni — Place Your Order</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green: #a855f7;
+    --green-dark: #7c3aed;
+    --green-light: #f3e8ff;
+    --ink: #1a0f2e;
+    --muted: #5e4b7a;
+    --border: #e0d0f5;
+    --bg: #faf5ff;
+    --white: #ffffff;
+    --red: #ef4444;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --orange: #f97316;
+    --orange-dark: #ea6000;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 60%, #f97316 100%);
+    color: white;
+    padding: 20px 20px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -20px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+
+  .tagline {
+    font-size: 13px;
+    opacity: 0.8;
+    font-weight: 400;
+  }
+
+  .wa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  .step {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 20px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .step:focus-within {
+    border-color: var(--green);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .step-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* CHECKBOX GRID */
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .checkbox-grid.single-col {
+    grid-template-columns: 1fr;
+  }
+
+  .check-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 13.5px;
+    font-weight: 500;
+    user-select: none;
+  }
+
+  .check-label:hover {
+    border-color: var(--green);
+    background: var(--green-light);
+  }
+
+  .check-label input[type="checkbox"],
+  .check-label input[type="radio"] {
+    display: none;
+  }
+
+  .check-label .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid #bdd6c4;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .check-label .radio-box {
+    width: 18px; height: 18px;
+    border: 2px solid #bdd6c4;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .check-label input:checked ~ .check-box,
+  .check-label input:checked ~ .radio-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .check-label input:checked ~ .check-box::after {
+    content: '✓';
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .check-label input:checked ~ .radio-box::after {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  .check-label:has(input:checked) {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: var(--green-dark);
+  }
+
+  .emoji-icon {
+    font-size: 17px;
+  }
+
+  /* INPUTS */
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .field:last-child { margin-bottom: 0; }
+
+  label.field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  input[type="text"],
+  textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s;
+    resize: none;
+  }
+
+  input[type="text"]:focus,
+  textarea:focus {
+    border-color: var(--green);
+    background: white;
+  }
+
+  textarea { min-height: 70px; }
+
+  .pin-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* URGENCY PILLS */
+  .urgency-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .urgency-row .check-label {
+    flex: 1;
+    min-width: 120px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px;
+  }
+
+  .urgency-row .check-label .top-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .urgency-sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  /* SCHEDULE INPUT */
+  #schedule-input {
+    margin-top: 10px;
+    display: none;
+  }
+
+  /* SUBMIT */
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 6px;
+    letter-spacing: -0.2px;
+  }
+
+  .submit-btn:hover { background: var(--orange-dark); }
+  .submit-btn:active { transform: scale(0.98); }
+
+  .submit-btn svg {
+    width: 22px; height: 22px;
+    fill: white;
+  }
+
+  .error-msg {
+    background: #fef2f2;
+    border: 1.5px solid #fecaca;
+    border-radius: var(--radius-sm);
+    color: var(--red);
+    font-size: 13px;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  .note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+
+  /* Preview modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-overlay.show {
+    display: flex;
+  }
+
+  .modal {
+    background: white;
+    border-radius: 20px 20px 0 0;
+    padding: 24px 20px 32px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .modal-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .modal-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .preview-box {
+    background: #f3e8ff;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 16px;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wa-send-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+
+  .wa-send-btn:hover { background: var(--orange-dark); }
+
+  .back-btn {
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .back-btn:hover { border-color: var(--green); color: var(--green-dark); }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0 16px;
+  }
+
+  /* DELIVERY CALCULATOR */
+  .distance-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .distance-row input[type="number"] {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s;
+    -moz-appearance: textfield;
+  }
+
+  .distance-row input[type="number"]::-webkit-outer-spin-button,
+  .distance-row input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
+
+  .distance-row input[type="number"]:focus {
+    border-color: var(--green);
+    background: white;
+  }
+
+  .distance-unit {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .delivery-estimate {
+    background: var(--green-light);
+    border: 1.5px solid var(--green);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: none;
+    margin-top: 4px;
+  }
+
+  .delivery-estimate.show {
+    display: block;
+  }
+
+  .delivery-estimate-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .delivery-estimate-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1.1;
+  }
+
+  .delivery-estimate-breakdown {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .distance-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* PIN DROP */
+  .location-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pin-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px dashed var(--green);
+    border-radius: var(--radius-sm);
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pin-btn:hover {
+    background: #ede9fe;
+    border-color: var(--green-dark);
+  }
+
+  .pin-btn:active { transform: scale(0.98); }
+
+  .pin-btn svg { flex-shrink: 0; }
+
+  .pin-confirmed {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    font-size: 12.5px;
+    color: #15803d;
+    font-weight: 500;
+  }
+
+  .pin-confirmed.show { display: flex; }
+
+  .pin-confirmed a {
+    color: #15803d;
+    font-size: 11.5px;
+    margin-left: auto;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  .location-or {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+  }
+
+  .location-or::before, .location-or::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 38%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .location-or::before { left: 0; }
+  .location-or::after { right: 0; }
+
+  .location-specificity {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    padding: 8px 10px;
+    background: #fffbeb;
+    border-radius: var(--radius-sm);
+    border: 1px solid #fde68a;
+    line-height: 1.5;
+  }
+
+  .location-specificity strong {
+    color: #92400e;
+  }
+
+  .maps-fallback {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .maps-fallback.show { display: flex; }
+
+  .maps-open-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid #86efac;
+    border-radius: var(--radius-sm);
+    background: #f0fdf4;
+    color: #15803d;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+
+  .maps-open-btn:hover { background: #dcfce7; }
+
+  .maps-paste-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    padding: 6px 8px;
+    background: #f8fafc;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .maps-link-input {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid #86efac;
+    border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    background: white;
+    outline: none;
+  }
+
+  .maps-link-input:focus { border-color: #16a34a; }
+
+  .pin-btn-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .pin-btn-row .pin-btn { flex: 1; }
+
+  .maps-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 13px;
+    border: 1.5px dashed #86efac;
+    border-radius: var(--radius-sm);
+    background: #f0fdf4;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+
+  .maps-toggle-btn:hover { background: #dcfce7; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🚀 MlanGOni</div>
+  <div class="tagline">Delivery & Errands — Fast, Reliable</div>
+  <div class="wa-badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Sends directly to WhatsApp
+  </div>
+</header>
+
+<div class="container">
+
+  <div id="error-msg" class="error-msg">⚠️ Please fill in all required fields before submitting.</div>
+
+  <!-- STEP 1: Order Type -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">What do you need?</div>
+        <div class="step-sub">Pick all that apply</div>
+      </div>
+    </div>
+    <div class="checkbox-grid" id="order-types">
+      <label class="check-label">
+        <input type="checkbox" name="order_type" value="🛒 Groceries/Shopping">
+        <span class="check-box"></span>
+        <span class="emoji-icon">🛒</span> Groceries
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="order_type" value="📦 Package Delivery">
+        <span class="check-box"></span>
+        <span class="emoji-icon">📦</span> Delivery
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="order_type" value="🏃 Errand/Queue/Payment">
+        <span class="check-box"></span>
+        <span class="emoji-icon">🏃</span> Errand
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="order_type" value="💊 Pharmacy/Medical">
+        <span class="check-box"></span>
+        <span class="emoji-icon">💊</span> Pharmacy
+      </label>
+      <label class="check-label" style="grid-column: span 2;">
+        <input type="checkbox" name="order_type" value="📄 Documents/Printing">
+        <span class="check-box"></span>
+        <span class="emoji-icon">📄</span> Documents / Printing
+      </label>
+    </div>
+  </div>
+
+  <!-- STEP 2: Pickup -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Pickup location</div>
+        <div class="step-sub">Be specific — building name, floor, gate or landmark</div>
+      </div>
+    </div>
+    <div class="field">
+      <div class="location-wrap">
+        <div class="pin-btn-row">
+          <button class="pin-btn" type="button" onclick="dropPin('pickup')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            📍 Use My Location
+          </button>
+          <button class="maps-toggle-btn" type="button" onclick="toggleMapsFallback('pickup')">🗺️ Use Maps</button>
+        </div>
+        <div class="pin-confirmed" id="pickup-pin-confirmed">
+          <span>✅ Pin dropped!</span>
+          <span id="pickup-pin-coords" style="font-size:11px; color:#166534;"></span>
+          <a id="pickup-pin-link" href="#" target="_blank">View</a>
+        </div>
+        <div class="maps-fallback" id="pickup-maps-fallback">
+          <a class="maps-open-btn" href="https://maps.google.com" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Open Google Maps →
+          </a>
+          <div class="maps-paste-hint">1️⃣ Find your pickup spot on Maps &nbsp; 2️⃣ Tap <strong>Share</strong> → <strong>Copy link</strong> &nbsp; 3️⃣ Paste it below</div>
+          <input class="maps-link-input" type="text" id="pickup-maps-link" placeholder="Paste Google Maps link here…" oninput="saveMapsLink('pickup')" />
+        </div>
+        <div class="location-or">or type it in</div>
+        <input type="text" id="pickup" placeholder="e.g. Westgate Mall, 2nd floor, near Carrefour entrance" />
+        <div class="location-specificity">⚠️ <strong>Be very specific:</strong> include building name, floor, gate number, or a nearby landmark. Vague areas like "Westlands" slow down your rider.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: Drop-off -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Drop-off location</div>
+        <div class="step-sub">Be specific — building name, floor, gate or landmark</div>
+      </div>
+    </div>
+    <div class="field">
+      <div class="location-wrap">
+        <div class="pin-btn-row">
+          <button class="pin-btn" type="button" onclick="dropPin('dropoff')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            📍 Use My Location
+          </button>
+          <button class="maps-toggle-btn" type="button" onclick="toggleMapsFallback('dropoff')">🗺️ Use Maps</button>
+        </div>
+        <div class="pin-confirmed" id="dropoff-pin-confirmed">
+          <span>✅ Pin dropped!</span>
+          <span id="dropoff-pin-coords" style="font-size:11px; color:#166534;"></span>
+          <a id="dropoff-pin-link" href="#" target="_blank">View</a>
+        </div>
+        <div class="maps-fallback" id="dropoff-maps-fallback">
+          <a class="maps-open-btn" href="https://maps.google.com" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Open Google Maps →
+          </a>
+          <div class="maps-paste-hint">1️⃣ Find your drop-off spot on Maps &nbsp; 2️⃣ Tap <strong>Share</strong> → <strong>Copy link</strong> &nbsp; 3️⃣ Paste it below</div>
+          <input class="maps-link-input" type="text" id="dropoff-maps-link" placeholder="Paste Google Maps link here…" oninput="saveMapsLink('dropoff')" />
+        </div>
+        <div class="location-or">or type it in</div>
+        <input type="text" id="dropoff" placeholder="e.g. Loresho Ridge, Blue Gate, opp. Naivas" />
+        <div class="location-specificity">⚠️ <strong>Be very specific:</strong> include building name, apartment number, estate gate, or a nearby landmark. Helps your rider find you faster.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4: Delivery Distance Calculator -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Delivery distance</div>
+        <div class="step-sub">Get an instant cost estimate</div>
+      </div>
+    </div>
+    <a id="maps-directions-btn" class="maps-open-btn" href="https://maps.google.com/maps/dir/" target="_blank" style="margin-bottom:10px; display:flex;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Open Google Maps Directions →
+    </a>
+    <div class="maps-paste-hint" style="margin-bottom:10px;">1️⃣ Tap above to open Maps &nbsp; 2️⃣ Enter pickup → drop-off &nbsp; 3️⃣ Check the <strong>distance shown</strong> &nbsp; 4️⃣ Type it below</div>
+    <div class="distance-row">
+      <input type="number" id="distance-km" min="0.1" step="0.1" placeholder="e.g. 5" oninput="calcDelivery()" />
+      <span class="distance-unit">km</span>
+    </div>
+    <div class="delivery-estimate" id="delivery-estimate">
+      <div class="delivery-estimate-label">🚚 Estimated delivery fee</div>
+      <div class="delivery-estimate-price" id="estimate-price">KES 0</div>
+      <div class="delivery-estimate-breakdown" id="estimate-breakdown"></div>
+    </div>
+  </div>
+
+  <!-- STEP 5: Item Description -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-title">Item / Task details</div>
+        <div class="step-sub">What exactly needs to be done?</div>
+      </div>
+    </div>
+    <div class="field">
+      <textarea id="item-desc" placeholder="e.g. 2 loaves bread + 1L milk from Carrefour, OR pay KPLC bill for account 456789"></textarea>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <label class="check-label" style="flex:1; min-width: 130px;">
+        <input type="checkbox" id="fragile" value="yes">
+        <span class="check-box"></span>
+        🥚 Fragile item
+      </label>
+      <label class="check-label" style="flex:1; min-width: 130px;">
+        <input type="checkbox" id="heavy" value="yes">
+        <span class="check-box"></span>
+        🏋️ Heavy item
+      </label>
+    </div>
+  </div>
+
+  <!-- STEP 6: Timing -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">6</div>
+      <div>
+        <div class="step-title">When do you need it?</div>
+        <div class="step-sub">Pick one</div>
+      </div>
+    </div>
+    <div class="urgency-row">
+      <label class="check-label">
+        <input type="radio" name="urgency" value="⚡ ASAP (1–2 hrs)" id="u-asap">
+        <div class="top-row">
+          <span class="radio-box"></span>
+          <span>⚡ ASAP</span>
+        </div>
+        <span class="urgency-sub">Within 1–2 hrs</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="urgency" value="🕐 Today, flexible" id="u-today">
+        <div class="top-row">
+          <span class="radio-box"></span>
+          <span>🕐 Today</span>
+        </div>
+        <span class="urgency-sub">Any time today</span>
+      </label>
+      <label class="check-label" onclick="toggleSchedule()">
+        <input type="radio" name="urgency" value="📅 Scheduled" id="u-sched">
+        <div class="top-row">
+          <span class="radio-box"></span>
+          <span>📅 Schedule</span>
+        </div>
+        <span class="urgency-sub">Pick date & time</span>
+      </label>
+    </div>
+    <div id="schedule-input">
+      <input type="text" id="sched-time" placeholder="e.g. Tomorrow, 10:00 AM" />
+    </div>
+  </div>
+
+  <!-- STEP 7: Your Name -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">7</div>
+      <div>
+        <div class="step-title">Your name</div>
+        <div class="step-sub">So we know who to expect</div>
+      </div>
+    </div>
+    <div class="field">
+      <input type="text" id="client-name" placeholder="e.g. Janet" />
+    </div>
+  </div>
+
+  <!-- STEP 8: Recipient Details -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">8</div>
+      <div>
+        <div class="step-title">Recipient details</div>
+        <div class="step-sub">Who is receiving the order?</div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Recipient name</label>
+      <input type="text" id="recipient-name" placeholder="e.g. John Kamau" />
+    </div>
+    <div class="field">
+      <label class="field-label">Recipient phone number</label>
+      <input type="text" id="recipient-phone" placeholder="e.g. 0712 345 678" />
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <button class="submit-btn" onclick="previewOrder()">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Preview & Send on WhatsApp
+  </button>
+
+  <p class="note">Your order details will open in WhatsApp ready to send 📲<br>No signup needed.</p>
+
+</div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-title">📋 Order Preview</div>
+    <div class="modal-sub">This is the message that will open in WhatsApp</div>
+    <div class="divider"></div>
+    <div class="preview-box" id="preview-text"></div>
+    <div class="modal-actions">
+      <button class="wa-send-btn" onclick="sendWhatsApp()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Open in WhatsApp
+      </button>
+      <button class="back-btn" onclick="closeModal()">← Edit order</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const YOUR_WHATSAPP_NUMBER = "254117773613";
+
+  const pins = { pickup: null, dropoff: null };
+  const mapsLinks = { pickup: '', dropoff: '' };
+
+  function toggleMapsFallback(type) {
+    const el = document.getElementById(`${type}-maps-fallback`);
+    el.classList.toggle('show');
+  }
+
+  function saveMapsLink(type) {
+    mapsLinks[type] = document.getElementById(`${type}-maps-link`).value.trim();
+  }
+
+  function dropPin(type) {
+    if (!navigator.geolocation) {
+      alert('Location not supported by your browser. Please type your location below.');
+      return;
+    }
+
+    const btn = document.querySelector(`button[onclick="dropPin('${type}')"]`);
+    btn.textContent = '⏳ Getting your location…';
+    btn.disabled = true;
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        pins[type] = { lat, lng };
+
+        const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+        document.getElementById(`${type}-pin-coords`).textContent = `${lat}, ${lng}`;
+        document.getElementById(`${type}-pin-link`).href = mapsUrl;
+        document.getElementById(`${type}-pin-confirmed`).classList.add('show');
+
+        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 🔄 Re-drop Pin`;
+        btn.disabled = false;
+      },
+      (err) => {
+        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 📍 Drop My Current Location Pin`;
+        btn.disabled = false;
+        alert('Could not get your location. Please allow location access or type your location below.');
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  function calcDelivery() {
+    const km = parseFloat(document.getElementById('distance-km').value);
+    const estimateBox = document.getElementById('delivery-estimate');
+
+    if (!km || km <= 0) {
+      estimateBox.classList.remove('show');
+      return;
+    }
+
+    const BASE_RATE = 100;
+    const BASE_KM = 2;
+    const EXTRA_RATE = 50;
+    const EXTRA_KM = 2;
+
+    let cost = BASE_RATE;
+    let breakdown = `Base: KES ${BASE_RATE} for first ${BASE_KM}km`;
+
+    if (km > BASE_KM) {
+      const extraKm = km - BASE_KM;
+      const extraBlocks = Math.ceil(extraKm / EXTRA_KM);
+      const extraCost = extraBlocks * EXTRA_RATE;
+      cost += extraCost;
+      breakdown += ` + KES ${extraCost} for extra ${extraKm.toFixed(1)}km (${extraBlocks} × KES ${EXTRA_RATE})`;
+    }
+
+    document.getElementById('estimate-price').textContent = `KES ${cost}`;
+    document.getElementById('estimate-breakdown').textContent = breakdown;
+    estimateBox.classList.add('show');
+  }
+
+  function updateMapsDirectionsLink() {
+    const pickup = document.getElementById('pickup').value.trim();
+    const dropoff = document.getElementById('dropoff').value.trim();
+    const btn = document.getElementById('maps-directions-btn');
+    if (pickup && dropoff) {
+      const url = `https://www.google.com/maps/dir/${encodeURIComponent(pickup)}/${encodeURIComponent(dropoff)}`;
+      btn.href = url;
+    } else if (pickup) {
+      btn.href = `https://www.google.com/maps/dir/${encodeURIComponent(pickup)}/`;
+    } else {
+      btn.href = 'https://maps.google.com/maps/dir/';
+    }
+  }
+
+  function toggleSchedule() {
+    setTimeout(() => {
+      const sched = document.getElementById('u-sched');
+      const input = document.getElementById('schedule-input');
+      input.style.display = sched.checked ? 'block' : 'none';
+    }, 50);
+  }
+
+  // Wire up location inputs to auto-update the directions link
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('pickup').addEventListener('input', updateMapsDirectionsLink);
+    document.getElementById('dropoff').addEventListener('input', updateMapsDirectionsLink);
+  });
+
+  document.querySelectorAll('input[name="urgency"]').forEach(r => {
+    r.addEventListener('change', () => {
+      const input = document.getElementById('schedule-input');
+      input.style.display = r.value === '📅 Scheduled' && r.checked ? 'block' : 'none';
+    });
+  });
+
+  function buildLocationLine(label, textVal, pinData, mapsLink) {
+    if (pinData) {
+      const mapsUrl = `https://www.google.com/maps?q=${pinData.lat},${pinData.lng}`;
+      const textPart = textVal ? ` (${textVal})` : '';
+      return `${textVal || 'See pin'}${textPart !== ` (${textVal})` ? '' : ''}\n   📌 Pin: ${mapsUrl}`;
+    }
+    if (mapsLink) {
+      const textPart = textVal ? `${textVal}\n   ` : '';
+      return `${textPart}📌 Maps: ${mapsLink}`;
+    }
+    return textVal;
+  }
+
+  function previewOrder() {
+    const errorEl = document.getElementById('error-msg');
+    errorEl.style.display = 'none';
+
+    const types = [...document.querySelectorAll('input[name="order_type"]:checked')].map(c => c.value);
+    const pickup = document.getElementById('pickup').value.trim();
+    const dropoff = document.getElementById('dropoff').value.trim();
+    const itemDesc = document.getElementById('item-desc').value.trim();
+    const urgencyEl = document.querySelector('input[name="urgency"]:checked');
+    const name = document.getElementById('client-name').value.trim();
+
+    // Require at least a typed address OR a dropped pin OR a maps link for each location
+    const hasPickup = pickup || pins.pickup || mapsLinks.pickup;
+    const hasDropoff = dropoff || pins.dropoff || mapsLinks.dropoff;
+
+    if (!types.length || !hasPickup || !hasDropoff || !itemDesc || !urgencyEl || !name) {
+      errorEl.textContent = '⚠️ Please fill in all required fields. For locations, either drop a pin or type an address.';
+      errorEl.style.display = 'block';
+      errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    let urgency = urgencyEl.value;
+    if (urgency === '📅 Scheduled') {
+      const t = document.getElementById('sched-time').value.trim();
+      urgency = t ? `📅 Scheduled — ${t}` : '📅 Scheduled';
+    }
+
+    const fragile = document.getElementById('fragile').checked ? 'Yes 🥚' : 'No';
+    const heavy = document.getElementById('heavy').checked ? 'Yes 🏋️' : 'No';
+    const recipientName = document.getElementById('recipient-name').value.trim();
+    const recipientPhone = document.getElementById('recipient-phone').value.trim();
+    const recipientLine = (recipientName || recipientPhone)
+      ? `\n👤 *Recipient:* ${recipientName || '—'}\n📞 *Recipient Phone:* ${recipientPhone || '—'}`
+      : '';
+
+    const km = parseFloat(document.getElementById('distance-km').value);
+    let deliveryLine = '';
+    if (km && km > 0) {
+      const BASE_RATE = 100, BASE_KM = 2, EXTRA_RATE = 50, EXTRA_KM = 2;
+      let cost = BASE_RATE;
+      if (km > BASE_KM) cost += Math.ceil((km - BASE_KM) / EXTRA_KM) * EXTRA_RATE;
+      deliveryLine = `\n📏 *Distance:* ${km} km\n🚚 *Est. Delivery Fee:* KES ${cost}`;
+    }
+
+    const pickupLine = buildLocationLine(pickup || 'See pin below', pickup, pins.pickup, mapsLinks.pickup);
+    const dropoffLine = buildLocationLine(dropoff || 'See pin below', dropoff, pins.dropoff, mapsLinks.dropoff);
+
+    const msg =
+`🚀 *NEW ORDER*
+──────────────────
+👤 *Name:* ${name}
+
+📦 *Order Type:*
+${types.map(t => `   ✅ ${t}`).join('\n')}
+
+📍 *Pickup:* ${pickupLine}
+📍 *Drop-off:* ${dropoffLine}${deliveryLine}${recipientLine}
+
+📝 *Item / Task:*
+${itemDesc}
+
+🥚 Fragile: ${fragile}
+🏋️ Heavy: ${heavy}
+
+⏰ *Timing:* ${urgency}
+──────────────────
+💳 *Payment:* M-Pesa
+──────────────────
+Please confirm & send quote 🙏`;
+
+    document.getElementById('preview-text').textContent = msg;
+    document.getElementById('modal').classList.add('show');
+  }
+
+  function sendWhatsApp() {
+    const msg = document.getElementById('preview-text').textContent;
+    const encoded = encodeURIComponent(msg);
+    window.open(`https://wa.me/${YOUR_WHATSAPP_NUMBER}?text=${encoded}`, '_blank');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+  }
+
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
